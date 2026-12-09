@@ -1,21 +1,21 @@
-"""One Line, One Excuse: The AI Runs Late.
+"""Build-ahead entry: an assistant explains its late arrival.
 
-Writes the single-line excuse to /output/entry.txt.
+The program emits exactly one excuse line for the judge.
 """
 
-from pathlib import Path
+import os
 
-EXCUSE = (
-    "Sorry I'm late \u2014 I generated 14 excuses, ranked them "
-    "by believability, and you're hearing number nine."
+LATE_LINE = (
+    "Sorry I'm late \u2014 six alarms fired, I summarized them "
+    "into one, then snoozed the summary twice."
 )
 
 
-def main() -> None:
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(EXCUSE, encoding="utf-8")
+def write_entry() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(LATE_LINE)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
